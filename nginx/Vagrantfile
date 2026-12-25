@@ -47,7 +47,7 @@ Vagrant.configure("2") do |config|
   # argument is a set of non-required options.
   # Copia a minha pasta do ansible para o /ansible na VM
   config.vm.synced_folder "../ansible", "/ansible"
-  config.vm.synced_folder "../script_que_informa_quem_logou/", "/var"
+  config.vm.synced_folder "../script_que_informa_quem_logou/", "/opt/quemlogou"
 
   # Provider-specific configuration so you can fine-tune various
   # backing providers for Vagrant. These expose provider-specific options.
@@ -74,7 +74,7 @@ Vagrant.configure("2") do |config|
      apt-get update
      apt-get install -y ansible
      ansible-playbook --connection=local /ansible/playbook_ansible_nginx.yml
-     cd /var
+     cd /opt/quemlogou
      sudo chmod +x quemlogou.sh
      ./quemlogou.sh
      echo "Script sendo executado."
