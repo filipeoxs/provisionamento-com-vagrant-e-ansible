@@ -11,7 +11,7 @@ Laboratórios de infraestrutura em máquinas virtuais Ubuntu 20.04, criados com 
 | `ansible/` | Nó de controle com Ansible, inventário e playbooks | 192.168.1.100 |
 | `zabbix/` | Zabbix 6.4 com MySQL e Apache | 192.168.1.3 |
 | `matomo/` | Matomo com Apache, PHP 7.4 e MySQL | 192.168.1.2 |
-| `nginx/` | Nginx por role do Ansible, mais script de registro de login | 192.168.1.4 |
+| `nginx/` | Nginx por role do Ansible, mais registro de logins no syslog | 192.168.1.4 |
 | `docker/` | VM base, sem Docker instalado | 192.168.1.5 |
 | `apache/` | VM base, sem Apache instalado | 192.168.1.6 |
 | `jenkis/` | VM base, sem Jenkins instalado | 192.168.1.1 |
@@ -45,10 +45,16 @@ ansible -i /etc/ansible/hosts all -u vagrant -k -m ping
 
 ## Limitações conhecidas
 
-- `nginx/`: o script de login roda em laço contínuo e impede o `vagrant up` de terminar.
-- `matomo/`: o provisionamento tem um erro de digitação (`sudp`) e os comandos do MySQL usam `-p`, que pede senha.
 - `jenkis/`: usa `192.168.1.1`, que costuma ser o endereço do roteador.
 - `ansible/playbooks/`: os playbooks de Zabbix e de cópia de chaves são rascunhos.
+
+## Registro de logins
+
+No lab de Nginx, cada login interativo é gravado no syslog:
+
+```bash
+sudo grep quemlogou /var/log/syslog
+```
 
 ## Licença
 
