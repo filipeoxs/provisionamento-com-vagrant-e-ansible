@@ -46,7 +46,7 @@ ansible -i /etc/ansible/hosts all -u vagrant -k -m ping
 ## Limitações conhecidas
 
 - `nginx/`: o script de login roda em laço contínuo e impede o `vagrant up` de terminar.
-- `matomo/`: o provisionamento tem um erro de digitação (`sudp`) e a instalação de pacotes pede confirmação.
+- `matomo/`: o provisionamento tem um erro de digitação (`sudp`) e os comandos do MySQL usam `-p`, que pede senha.
 - `jenkis/`: usa `192.168.1.1`, que costuma ser o endereço do roteador.
 - `ansible/playbooks/`: os playbooks de Zabbix e de cópia de chaves são rascunhos.
 
